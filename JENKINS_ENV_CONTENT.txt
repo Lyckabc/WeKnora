@@ -1,0 +1,75 @@
+# .env 파일 내용 (Jenkins 배포용)
+# 이 내용을 .env 파일로 저장하세요: cp env.example .env 후 아래 내용으로 교체하거나 직접 생성
+
+# ========== 镜像版本 ==========
+WEKNORA_VERSION=latest
+
+# gin mod
+GIN_MODE=release
+
+# 禁止新用户注册
+DISABLE_REGISTRATION=false
+
+# Ollama 服务的基准 URL
+OLLAMA_BASE_URL=http://host.docker.internal:11434
+
+# 存储配置
+DB_DRIVER=postgres
+RETRIEVE_DRIVER=postgres
+STORAGE_TYPE=local
+STREAM_MANAGER_TYPE=redis
+
+# 端口配置
+APP_PORT=8080
+FRONTEND_PORT=80
+DOCREADER_PORT=50051
+
+# 数据库配置
+DB_USER=postgres
+DB_PASSWORD=postgres123!@#
+DB_NAME=WeKnora
+
+# Redis配置
+REDIS_PASSWORD=redis123!@#
+REDIS_DB=0
+REDIS_PREFIX=stream:
+
+# 存储配置
+LOCAL_STORAGE_BASE_DIR=/data/files
+AUTO_RECOVER_DIRTY=true
+
+# 安全密钥 (⚠️ 生产环境必须更改)
+TENANT_AES_KEY=weknorarag-api-key-secret-secret
+JWT_SECRET=weknora-jwt-secret
+
+# 知识图谱
+ENABLE_GRAPH_RAG=false
+
+# MinIO配置
+MINIO_PORT=9000
+MINIO_CONSOLE_PORT=9001
+MINIO_ACCESS_KEY_ID=minioadmin
+MINIO_SECRET_ACCESS_KEY=minioadmin
+MINIO_BUCKET_NAME=
+
+# Qdrant配置
+QDRANT_HOST=qdrant
+QDRANT_PORT=6334
+QDRANT_COLLECTION=weknora_embeddings
+QDRANT_API_KEY=
+QDRANT_USE_TLS=false
+
+# Neo4j配置
+NEO4J_ENABLE=false
+NEO4J_URI=bolt://neo4j:7687
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=password
+
+# 文件大小限制
+MAX_FILE_SIZE_MB=50
+
+# APK镜像源
+APK_MIRROR_ARG=mirrors.tencent.com
+
+# COS配置 (如使用)
+COS_ENABLE_OLD_DOMAIN=true
